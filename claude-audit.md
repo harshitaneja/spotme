@@ -28,10 +28,10 @@ SpotMe is a well-structured Rust TUI Spotify client with PKCE OAuth, local playb
 **Location**: `.env:2`
 
 ```
-SPOTIFY_CLIENT_SECRET="5df5c5e058d1467cbe8fcd4625180476"
+SPOTIFY_CLIENT_SECRET="[REDACTED]"
 ```
 
-A live Spotify client secret is committed to the repository. While `.env` is in `.gitignore`, the file exists in the working directory and the secret value `5df5c5e058d1467cbe8fcd4625180476` is a real credential. Furthermore, the code ships a hardcoded fallback `client_id` at `main.rs:680` (`db41158aa95448d6914e73975652b52a`) which is embedded directly in the binary.
+A live Spotify client secret is committed to the repository. While `.env` is in `.gitignore`, the file exists in the working directory and the secret value `[REDACTED]` is a real credential. Furthermore, the code ships a hardcoded fallback `client_id` at `main.rs:680` (`[REDACTED]`) which is embedded directly in the binary.
 
 **Impact**: Any user with repo access obtains the client secret. The hardcoded client_id means the binary itself contains a credential. If this is a shared/public app registration, abuse could trigger Spotify's rate limits for all users.
 
